@@ -1,87 +1,118 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agrotech WhatsApp Prototype</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <main class="prototype-shell">
-    <section class="device" aria-label="Agrotech WhatsApp prototype">
-      <div class="status-bar">
-        <span>9:41</span>
-        <span class="status-icons" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </span>
-      </div>
-
-      <header class="chat-header">
-        <button class="icon-button back-button" aria-label="Back">
-          <span></span>
-        </button>
-        <div class="bot-avatar" aria-hidden="true">A</div>
-        <div class="contact">
-          <strong id="contactName">Agrotech AI</strong>
-          <span id="presence">online</span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agrotech WhatsApp Prototype</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="prototype-shell">
+      <section class="device" aria-label="Agrotech WhatsApp prototype">
+        <div class="status-bar">
+          <span>9:41</span>
+          <span class="status-icons" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
         </div>
-        <button class="icon-button call-button" aria-label="Voice call">
-          <span></span>
-        </button>
-        <button class="icon-button menu-button" aria-label="Menu">
-          <span></span>
-        </button>
-      </header>
 
-      <nav class="scenario-tabs" aria-label="Prototype screens">
-        <button class="active" data-screen="languages">Languages</button>
-        <button data-screen="location">Locate Farm</button>
-        <button data-screen="climate">Climate</button>
-        <button data-screen="recommendations">Recommendations</button>
-        <button data-screen="dealerOrder">Dealer Order</button>
-        <button data-screen="dealerChat">Dealer Chat</button>
-      </nav>
+        <header class="chat-header">
+          <button class="icon-button back-button" aria-label="Back">
+            <span></span>
+          </button>
+          <div class="bot-avatar" aria-hidden="true">A</div>
+          <div class="contact">
+            <strong id="contactName">Agrotech AI</strong>
+            <span id="presence">online</span>
+          </div>
+          <button class="icon-button call-button" aria-label="Voice call">
+            <span></span>
+          </button>
+          <button class="icon-button menu-button" aria-label="Menu">
+            <span></span>
+          </button>
+        </header>
 
-      <section class="demo-banner">
-        Demo prototype only. These screens show the product idea and expected WhatsApp flow; real backend functionality is not implemented yet.
+        <nav class="scenario-tabs" aria-label="Prototype screens">
+          <button class="active" data-screen="languages">Languages</button>
+          <button data-screen="location">Locate Farm</button>
+          <button data-screen="climate">Climate</button>
+          <button data-screen="recommendations">Recommendations</button>
+          <button data-screen="dealerOrder">Dealer Order</button>
+          <button data-screen="dealerChat">Dealer Chat</button>
+        </nav>
+
+        <section class="demo-banner">
+          Demo prototype only. These screens show the product idea and expected
+          WhatsApp flow; real backend functionality is not implemented yet.
+        </section>
+
+        <section
+          class="chat-window"
+          id="chatWindow"
+          aria-live="polite"
+        ></section>
+
+        <section class="composer" id="composer">
+          <button class="tool-button" aria-label="Attach">
+            <span class="clip-icon"></span>
+          </button>
+          <label class="message-field" for="messageInput">
+            <input
+              id="messageInput"
+              type="text"
+              value="My maize leaves are turning yellow"
+              autocomplete="off"
+            />
+          </label>
+          <button class="mic-button" id="micButton" aria-label="Record voice">
+            <span></span>
+          </button>
+          <button class="send-button" id="sendButton" aria-label="Send">
+            <span></span>
+          </button>
+        </section>
       </section>
 
-      <section class="chat-window" id="chatWindow" aria-live="polite"></section>
+      <aside class="prototype-notes" aria-label="Demo context">
+        <div class="demo-video">
+          <p class="eyebrow">Watch the demo</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/sdHpZxnAvQk"
+              title="Agrotech demo video"
+              frameborder="0"
+              allow="
+                accelerometer;
+                autoplay;
+                clipboard-write;
+                encrypted-media;
+                gyroscope;
+                picture-in-picture;
+                web-share;
+              "
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+        <p class="eyebrow">Agrotech demo</p>
+        <h1>WhatsApp-native farming help for smallholder farmers.</h1>
+        <p>
+          Judges can move through the tabs to see local-language support, GPS
+          capture, climate alerts, crop recommendations, dealer ordering, and
+          farmer-dealer chat.
+        </p>
+        <div class="demo-card">
+          <span>Farmer language</span>
+          <strong>Hausa, Yoruba, Igbo, Tiv, Swahili, English</strong>
+        </div>
+        <div class="demo-card">
+          <span>WhatsApp actions</span>
+          <strong>Text, voice, GPS, photo, order, dealer chat</strong>
+        </div>
+      </aside>
+    </main>
 
-      <section class="composer" id="composer">
-        <button class="tool-button" aria-label="Attach">
-          <span class="clip-icon"></span>
-        </button>
-        <label class="message-field" for="messageInput">
-          <input id="messageInput" type="text" value="My maize leaves are turning yellow" autocomplete="off">
-        </label>
-        <button class="mic-button" id="micButton" aria-label="Record voice">
-          <span></span>
-        </button>
-        <button class="send-button" id="sendButton" aria-label="Send">
-          <span></span>
-        </button>
-      </section>
-    </section>
-
-    <aside class="prototype-notes" aria-label="Demo context">
-      <p class="eyebrow">Agrotech demo</p>
-      <h1>WhatsApp-native farming help for smallholder farmers.</h1>
-      <p>
-        Judges can move through the tabs to see local-language support, GPS capture,
-        climate alerts, crop recommendations, dealer ordering, and farmer-dealer chat.
-      </p>
-      <div class="demo-card">
-        <span>Farmer language</span>
-        <strong>Hausa, Yoruba, Igbo, Tiv, Swahili, English</strong>
-      </div>
-      <div class="demo-card">
-        <span>WhatsApp actions</span>
-        <strong>Text, voice, GPS, photo, order, dealer chat</strong>
-      </div>
-    </aside>
-  </main>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
